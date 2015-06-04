@@ -35,6 +35,9 @@ GraphRequest.executeBatchAsync(
     )
 );
 ```
+* [com.facebook.GraphRequest](https://developers.facebook.com/docs/reference/android/current/interface/GraphRequest/)
+* [com.facebook.GraphRequest.Callback](https://developers.facebook.com/docs/reference/android/current/interface/GraphRequest.Callback/)
+* [com.facebook.GraphResponse](https://developers.facebook.com/docs/reference/android/current/class/GraphResponse/)
 
 ```java
 import retrofacebook.v4.RetroFacebook;
@@ -56,11 +59,19 @@ public class RetroFacebook_Facebook extends Facebook {
 
     public Observable<Post> getPost(String postId) {
         return Observable.create(sub -> {
-            Request request = new Request(
-                session,
-                "/" + postId,
-                null,
-                HttpMethod.GET
+            GraphRequest.executeBatchAsync(
+                new GraphRequestBatch(
+                    new GraphRequest.newGraphPathRequest(
+                        accessToken,
+                        "/{post-id}",
+                        new GraphRequest.Callback() {
+                            @Override
+                            public void onCompleted(GraphResponse response) {
+                                /* handle the result */
+                            }
+                        }
+                    )
+                )
             );
         });
     }
