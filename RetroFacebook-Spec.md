@@ -2,7 +2,7 @@ RetroFacebook Specification
 
 ref. https://developers.facebook.com/docs/graph-api/reference/v2.3/post
 
-Facebook 3.x:
+Facebook Android SDK v3
 
 ```java
 /* make the API call */
@@ -19,7 +19,7 @@ new Request(
 ).executeAsync();
 ```
 
-Facebook 4.x:
+Facebook Android SDK v4
 
 ```java
 GraphRequest.executeBatchAsync(
