@@ -64,7 +64,7 @@ public class RetroFacebook_Facebook extends Facebook {
     public Observable<Post> getPost(String postId) {
         return Observable.create(new OnSubscribeGraphResponse(
                 new GraphRequest.newGraphPathRequest(
-                    AccessToken.getCurrentAccessToken,
+                    AccessToken.getCurrentAccessToken(),
                     "/" + postId, /* GraphRequest.Callback */ null // setCallback
                 )
             )
