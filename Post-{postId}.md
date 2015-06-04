@@ -1,4 +1,4 @@
-https://developers.facebook.com/docs/graph-api/reference/v2.3/post
+ref. https://developers.facebook.com/docs/graph-api/reference/v2.3/post
 
 Facebook 3.x:
 
@@ -35,6 +35,9 @@ GraphRequest.executeBatchAsync(
     )
 );
 ```
+
+ref.
+
 * [com.facebook.GraphRequest](https://developers.facebook.com/docs/reference/android/current/interface/GraphRequest/)
 * [com.facebook.GraphRequest.Callback](https://developers.facebook.com/docs/reference/android/current/interface/GraphRequest.Callback/)
 * [com.facebook.GraphResponse](https://developers.facebook.com/docs/reference/android/current/class/GraphResponse/)
