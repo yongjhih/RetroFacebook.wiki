@@ -59,31 +59,64 @@ public class RetroFacebook_Facebook extends Facebook {
 
     @Override
     public Observable<Post> getPost(String postId) {
-        return Observable.create(sub -> {
-            GraphRequest.executeBatchAsync(
-                new GraphRequestBatch(
-                    new GraphRequest.newGraphPathRequest(
-                        AccessToken.getCurrentAccessToken,
-                        "/" + postId,
-                        new GraphRequest.Callback() {
-                            @Override
-                            public void onCompleted(GraphResponse response) {
-                                try {
-                                    sub.next(Post.create(response));
-                                    GraphRequest nextRequest = response.getRequestForPagedResults(GraphResponse.PagingDirection.NEXT);
-                                    if (nextRequest != null) {
-                                    } else {
-                                        sub.onComplete
-                                    }
-                                 } catch (Throwable e) {
-                                     sub.onError(e);
-                                 }
-                            }
-                        }
-                    )
+        return Observable.create(new OnSubscribeGraphResponse(
+                new GraphRequest.newGraphPathRequest(
+                    AccessToken.getCurrentAccessToken,
+                    "/" + postId, /* GraphRequest.Callback */ null // setCallback
                 )
-            );
-        });
+            )
+        );
+    }
+
+    public class OnSubscribeGraphResponse implements Observable.OnSubscribe<GraphResponse> {
+        public GraphRequest mCurrentRequest;
+        public GraphRequest mNextRequest;
+
+        public OnSubscribeGraphResponse(GraphRequest request) {
+            mNextRequest = request;
+        }
+
+        @Override
+        public void call(final Subscriber<? super GraphResponse> sub) {
+            if (mNextRequest != null) {
+                mCurrentRequest = mNextRequest;
+
+                mCurrentRequest.setCallback(new GraphRequest.Callback() {
+                    @Override
+                    public void onCompleted(GraphResponse response) {
+                        try {
+                            FacebookRequestError requestError = response.getError();
+                            FacebookException exception = (requestError == null) ? null : requestError.getException();
+
+                            /* move into Observable.map()
+                            if (response.getJSONObject() == null && exception == null) {
+                                exception = new FacebookException("GraphObjectPagingLoader received neither a result nor an error.");
+                            }
+                            */
+
+                            if (exception != null) {
+                                sub.onError(exception);
+                            } else {
+                                sub.onNext(response);
+                                mNextRequest = response.getRequestForPagedResults(GraphResponse.PagingDirection.NEXT);
+
+                                if (mNextRequest != null) {
+                                    call(sub);
+                                } else {
+                                    sub.onCompleted();
+                                }
+                            }
+                        } catch (Throwable e) {
+                            sub.onError(e);
+                        }
+                    }
+                });
+
+                GraphRequest.executeBatchAsync(new GraphRequestBatch(mCurrentRequest));
+            } else {
+                sub.onCompleted();
+            }
+        }
     }
 }
 ```
