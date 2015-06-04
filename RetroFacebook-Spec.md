@@ -1,5 +1,3 @@
-RetroFacebook Specification
-
 ref. https://developers.facebook.com/docs/graph-api/reference/v2.3/post
 
 Facebook Android SDK v3
@@ -121,4 +119,25 @@ public class RetroFacebook_Facebook extends Facebook {
         }
     }
 }
+```
+
+## me
+
+Facebook Android SDK v4:
+
+```java
+GraphRequest request = GraphRequest.newMeRequest(
+        accessToken,
+        new GraphRequest.GraphJSONObjectCallback() {
+            @Override
+            public void onCompleted(
+                   JSONObject object,
+                   GraphResponse response) {
+                // Application code
+            }
+        });
+Bundle parameters = new Bundle();
+parameters.putString("fields", "id,name,link");
+request.setParameters(parameters);
+request.executeAsync();
 ```
