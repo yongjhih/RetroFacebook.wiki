@@ -57,17 +57,27 @@ abstract class Facebook {
 ```java
 public class RetroFacebook_Facebook extends Facebook {
 
+    @Override
     public Observable<Post> getPost(String postId) {
         return Observable.create(sub -> {
             GraphRequest.executeBatchAsync(
                 new GraphRequestBatch(
                     new GraphRequest.newGraphPathRequest(
-                        accessToken,
-                        "/{post-id}",
+                        AccessToken.getCurrentAccessToken,
+                        "/" + postId,
                         new GraphRequest.Callback() {
                             @Override
                             public void onCompleted(GraphResponse response) {
-                                /* handle the result */
+                                try {
+                                    sub.next(Post.create(response));
+                                    GraphRequest nextRequest = response.getRequestForPagedResults(GraphResponse.PagingDirection.NEXT);
+                                    if (nextRequest != null) {
+                                    } else {
+                                        sub.onComplete
+                                    }
+                                 } catch (Throwable e) {
+                                     sub.onError(e);
+                                 }
                             }
                         }
                     )
