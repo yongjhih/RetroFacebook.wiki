@@ -68,23 +68,20 @@ public class RetroFacebook_Facebook extends Facebook {
                     "/" + postId, /* GraphRequest.Callback */ null // setCallback
                 )
             )
-        );
+        ).map(response -> Post.create(response));
     }
 
     public class OnSubscribeGraphResponse implements Observable.OnSubscribe<GraphResponse> {
-        public GraphRequest mCurrentRequest;
-        public GraphRequest mNextRequest;
+        public GraphRequest request;
 
         public OnSubscribeGraphResponse(GraphRequest request) {
-            mNextRequest = request;
+            this.request = request;
         }
 
         @Override
         public void call(final Subscriber<? super GraphResponse> sub) {
-            if (mNextRequest != null) {
-                mCurrentRequest = mNextRequest;
-
-                mCurrentRequest.setCallback(new GraphRequest.Callback() {
+            if (request != null) {
+                request.setCallback(new GraphRequest.Callback() {
                     @Override
                     public void onCompleted(GraphResponse response) {
                         try {
@@ -101,9 +98,9 @@ public class RetroFacebook_Facebook extends Facebook {
                                 sub.onError(exception);
                             } else {
                                 sub.onNext(response);
-                                mNextRequest = response.getRequestForPagedResults(GraphResponse.PagingDirection.NEXT);
+                                request = response.getRequestForPagedResults(GraphResponse.PagingDirection.NEXT);
 
-                                if (mNextRequest != null) {
+                                if (request != null) {
                                     call(sub);
                                 } else {
                                     sub.onCompleted();
@@ -115,7 +112,7 @@ public class RetroFacebook_Facebook extends Facebook {
                     }
                 });
 
-                GraphRequest.executeBatchAsync(new GraphRequestBatch(mCurrentRequest));
+                GraphRequest.executeBatchAsync(new GraphRequestBatch(request));
             } else {
                 sub.onCompleted();
             }
