@@ -1,3 +1,5 @@
+## API
+
 ref. https://developers.facebook.com/docs/graph-api/reference/v2.3/post
 
 Facebook Android SDK v3
@@ -142,7 +144,7 @@ request.setParameters(parameters);
 request.executeAsync();
 ```
 
-## AutoJson, JSONObject
+## AutoJson
 
 Inspired by jq. To fork LoganSquare, make it lazy and autovalue.
 
