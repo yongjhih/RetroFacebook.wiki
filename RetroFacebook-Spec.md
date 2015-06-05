@@ -205,3 +205,9 @@ parameters.putString("fields", "id,name,link");
 request.setParameters(parameters);
 request.executeAsync();
 ```
+
+## Test environment
+
+* Robolectric
+* mockito
+* truth, assertj
