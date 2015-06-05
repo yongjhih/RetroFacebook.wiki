@@ -132,9 +132,9 @@ public class RetroFacebook_Facebook extends Facebook {
 ```java
 @AutoFacebook
 abstract class Post {
-    String id();
+    public abstract String id();
     @AutoFacebookField(name = "is_hidden")
-    Boolean isHidden;
+    public abstract Boolean isHidden();
 
     // For facebook v3
     public static Post create(GraphObject graphObject) {
