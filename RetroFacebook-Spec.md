@@ -123,27 +123,6 @@ public class RetroFacebook_Facebook extends Facebook {
 }
 ```
 
-## Appendix: API: me
-
-Facebook Android SDK v4:
-
-```java
-GraphRequest request = GraphRequest.newMeRequest(
-        accessToken,
-        new GraphRequest.GraphJSONObjectCallback() {
-            @Override
-            public void onCompleted(
-                   JSONObject object,
-                   GraphResponse response) {
-                // Application code
-            }
-        });
-Bundle parameters = new Bundle();
-parameters.putString("fields", "id,name,link");
-request.setParameters(parameters);
-request.executeAsync();
-```
-
 ## @AutoFacebook, @AutoFacebookField
 
 @AutoFacebook to logansquare.@JsonObject.
@@ -204,4 +183,25 @@ abstract class JsonPost {
     @AutoJsonField(name = ".data.picure") // if specific field name.
     abstract String picture();
 }
+```
+
+## Appendix: API: me
+
+Facebook Android SDK v4:
+
+```java
+GraphRequest request = GraphRequest.newMeRequest(
+        accessToken,
+        new GraphRequest.GraphJSONObjectCallback() {
+            @Override
+            public void onCompleted(
+                   JSONObject object,
+                   GraphResponse response) {
+                // Application code
+            }
+        });
+Bundle parameters = new Bundle();
+parameters.putString("fields", "id,name,link");
+request.setParameters(parameters);
+request.executeAsync();
 ```
