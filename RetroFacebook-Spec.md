@@ -149,7 +149,7 @@ abstract class Post {
 ```
 
 ```java
-@@JsonObject
+@JsonObject
 public class AutoFacebook_Post {
     @JsonField
     String id;
