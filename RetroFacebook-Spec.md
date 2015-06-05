@@ -1,4 +1,4 @@
-## API
+## @RetroFacebook
 
 ref. https://developers.facebook.com/docs/graph-api/reference/v2.3/post
 
@@ -123,7 +123,7 @@ public class RetroFacebook_Facebook extends Facebook {
 }
 ```
 
-## me
+## Appendix: API: me
 
 Facebook Android SDK v4:
 
@@ -144,7 +144,56 @@ request.setParameters(parameters);
 request.executeAsync();
 ```
 
-## AutoJson
+## @AutoFacebook, @AutoFacebookField
+
+@AutoFacebook to logansquare.@JsonObject.
+
+@AutoFacebookField to logansquare.@JsonField.
+
+```java
+@AutoFacebook
+abstract class Post {
+    String id();
+    @AutoFacebookField(name = "is_hidden")
+    Boolean isHidden;
+
+    // For facebook v3
+    public static Post create(GraphObject graphObject) {
+        return new AutoFacebook_Post(graphObject);
+    }
+
+    // For facebook v4
+    public static Post create(GraphResponse response) {
+        return new AutoFacebook_Post(response);
+    }
+}
+```
+
+```java
+@@JsonObject
+public class AutoFacebook_Post {
+    @JsonField
+    String id;
+    @JsonField(name = "is_hidden")
+    Boolean isHidden;
+
+    public String id() {
+        return id;
+    }
+
+    @AutoFacebookField(name = "is_hidden")
+    public Boolean isHidden() {
+        return isHidden;
+    }
+
+    public AutoFacebook_Post(JSONObject jsonObj) {
+        AutoFacebook_Post autoFacebookPost = LoganSquare.parse(jsonObj.toString(), AutoFacebook_Post.class);
+        return autoFacebookPost;
+    }
+}
+```
+
+## @AutoJson in the future instead of non-lazy LoganSquare
 
 Inspired by jq. To fork LoganSquare, make it lazy and autovalue.
 
