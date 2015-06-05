@@ -141,3 +141,17 @@ parameters.putString("fields", "id,name,link");
 request.setParameters(parameters);
 request.executeAsync();
 ```
+
+## AutoJson, JSONObject
+
+Inspired by jq. To fork LoganSquare, make it lazy and autovalue.
+
+```java
+@AutoJson
+abstract class JsonPost {
+    JsonField(name = ".message")
+    abstract String message();
+    JsonField(name = ".data.picure")
+    abstract String picture();
+}
+```
