@@ -133,20 +133,28 @@ public class RetroFacebook_Facebook extends Facebook {
 @AutoFacebook
 abstract class Post {
     public abstract String id();
-    @AutoFacebookField(name = "is_hidden")
+    @AutoFacebook.Field(name = "is_hidden")
     public abstract Boolean isHidden();
 
     // For facebook v3
-    public static Post create(GraphObject graphObject) {
-        return new AutoFacebook_Post(graphObject);
+    //@AutoParcel.Builder
+    //public abstract static class Builder {
+    //    public abstract Post create(GraphObject graphObject);
+    //}
+
+    @AutoFacebook.Builder
+    public abstract static class Builder {
+        public abstract Builder graphResponse(GraphResponse graphResponse);
+        public abstract Post build();
     }
 
-    // For facebook v4
-    public static Post create(GraphResponse response) {
-        return new AutoFacebook_Post(response);
+    public static Builder builder() {
+        return new AutoFacebook_Post.Builder();
     }
 }
 ```
+
+LoganSquare:
 
 ```java
 @JsonObject
@@ -160,14 +168,24 @@ public class AutoFacebook_Post {
         return id;
     }
 
-    @AutoFacebookField(name = "is_hidden")
+    @JsonField(name = "is_hidden")
     public Boolean isHidden() {
         return isHidden;
     }
 
-    public AutoFacebook_Post(JSONObject jsonObj) {
-        AutoFacebook_Post autoFacebookPost = LoganSquare.parse(jsonObj.toString(), AutoFacebook_Post.class);
-        return autoFacebookPost;
+    static final class Builder implements Post.Builder {
+        private GraphResponse graphResponse;
+        Builder() {
+        }
+        @Override
+        public Post.Builder graphResponse(GraphResponse graphResponse) {
+            this.graphResponse = graphResponse;
+            return this;
+        }
+        @Override
+        public Post build() {
+            return LoganSquare.parse(graphResponse.getJSONObject().toString(), AutoFacebook_Post.class);
+        }
     }
 }
 ```
