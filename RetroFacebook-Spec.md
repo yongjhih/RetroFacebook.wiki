@@ -136,15 +136,12 @@ abstract class Post {
     @AutoFacebook.Field(name = "is_hidden")
     public abstract Boolean isHidden();
 
-    // For facebook v3
-    //@AutoParcel.Builder
-    //public abstract static class Builder {
-    //    public abstract Post create(GraphObject graphObject);
-    //}
-
     @AutoFacebook.Builder
     public abstract static class Builder {
-        public abstract Builder graphResponse(GraphResponse graphResponse);
+        public abstract Builder id(String id);
+        public abstract Builder isHidden(Boolean isHidden);
+
+        public abstract Builder graphResponse(GraphResponse graphResponse); // Facebook SDK v4
         public abstract Post build();
     }
 
