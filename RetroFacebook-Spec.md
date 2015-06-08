@@ -178,17 +178,22 @@ public class AutoFacebook_Post {
     }
 
     static final class Builder implements Post.Builder {
-        private GraphResponse graphResponse;
+        private JSONObject jsonObject;
+        // ...
         Builder() {
         }
         @Override
-        public Post.Builder graphResponse(GraphResponse graphResponse) {
-            this.graphResponse = graphResponse;
+        public Post.Builder jsonObject(JSONObject jsonObject) {
+            this.jsonObject = jsonObject;
             return this;
         }
         @Override
         public Post build() {
-            return LoganSquare.parse(graphResponse.getJSONObject().toString(), AutoFacebook_Post.class);
+            if (jsonObject != null) {
+                return LoganSquare.parse(jsonObject.toString(), AutoFacebook_Post.class);
+            } else {
+                // ...
+            }
         }
     }
 }
