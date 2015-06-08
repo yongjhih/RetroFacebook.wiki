@@ -45,7 +45,7 @@ ref.
 * [com.facebook.GraphResponse](https://developers.facebook.com/docs/reference/android/current/class/GraphResponse/)
 
 ```java
-import retrofacebook.v4.RetroFacebook;
+import activefacebook.v4.RetroFacebook;
 
 @RetroFacebook
 abstract class Facebook {
@@ -70,7 +70,10 @@ public class RetroFacebook_Facebook extends Facebook {
                     "/" + postId, /* GraphRequest.Callback */ null // setCallback
                 )
             )
-        ).map(response -> Post.create(response));
+        //).map(response -> Post.create(response));
+        ).map(response -> Post.builder().jsonObject(response.getJSONObject()).build());
+        //).map(response -> LoganSquare.parse(response.getJSONObject().toString(), AutoFacebook_Post.class));
+        //).map(response -> Post.create(response.getJSONObject()));
     }
 
     public class OnSubscribeGraphResponse implements Observable.OnSubscribe<GraphResponse> {
@@ -132,7 +135,10 @@ public class RetroFacebook_Facebook extends Facebook {
 ```java
 @AutoFacebook
 abstract class Post {
+    @Nullable
     public abstract String id();
+
+    @Nullable
     @AutoFacebook.Field(name = "is_hidden")
     public abstract Boolean isHidden();
 
@@ -141,7 +147,8 @@ abstract class Post {
         public abstract Builder id(String id);
         public abstract Builder isHidden(Boolean isHidden);
 
-        public abstract Builder graphResponse(GraphResponse graphResponse); // Facebook SDK v4
+        public abstract Builder jsonObject(JSONObject jsonObject); // Facebook SDK v4
+        //public abstract Builder graphObject(GraphObject graphObject); // Facebook SDK v3
         public abstract Post build();
     }
 
