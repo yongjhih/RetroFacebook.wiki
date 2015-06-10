@@ -45,7 +45,7 @@ ref.
 * [com.facebook.GraphResponse](https://developers.facebook.com/docs/reference/android/current/class/GraphResponse/)
 
 ```java
-import activefacebook.v4.RetroFacebook;
+import retrofacebook.v4.RetroFacebook;
 
 @RetroFacebook
 abstract class Facebook {
