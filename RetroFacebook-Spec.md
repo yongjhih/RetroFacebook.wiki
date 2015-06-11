@@ -50,8 +50,8 @@ import retrofacebook.v4.RetroFacebook;
 @RetroFacebook
 abstract class Facebook {
 
-    @GET("/{postId}")
-    Observable<Post> getPost(@Path String postId);
+    @RetroFacebook.GET("/{postId}")
+    Observable<Post> getPost(@RetroFacebook.Path String postId);
 
     public static Facebook create() {
         return new RetroFacebook_Facebook();
@@ -70,10 +70,7 @@ public class RetroFacebook_Facebook extends Facebook {
                     "/" + postId, /* GraphRequest.Callback */ null // setCallback
                 )
             )
-        //).map(response -> Post.create(response));
-        ).map(response -> Post.builder().jsonObject(response.getJSONObject()).build());
-        //).map(response -> LoganSquare.parse(response.getJSONObject().toString(), AutoFacebook_Post.class));
-        //).map(response -> Post.create(response.getJSONObject()));
+        ).map(response -> LoganSquare.parse(response.getJSONObject().toString(), AutoFacebook_Post.class));
     }
 
     public class OnSubscribeGraphResponse implements Observable.OnSubscribe<GraphResponse> {
@@ -126,34 +123,32 @@ public class RetroFacebook_Facebook extends Facebook {
 }
 ```
 
-## @AutoFacebook, @AutoFacebookField
+## @AutoJson
 
-@AutoFacebook to logansquare.@JsonObject.
+@AutoJson to logansquare.@JsonObject.
 
-@AutoFacebookField to logansquare.@JsonField.
+@AutoJson.Field to logansquare.@JsonField.
 
 ```java
-@AutoFacebook
+@AutoJson
 abstract class Post {
     @Nullable
     public abstract String id();
 
     @Nullable
-    @AutoFacebook.Field(name = "is_hidden")
+    @AutoJson.Field(name = "is_hidden")
     public abstract Boolean isHidden();
 
-    @AutoFacebook.Builder
+    @AutoJson.Builder
     public abstract static class Builder {
         public abstract Builder id(String id);
         public abstract Builder isHidden(Boolean isHidden);
 
-        public abstract Builder jsonObject(JSONObject jsonObject); // Facebook SDK v4
-        //public abstract Builder graphObject(GraphObject graphObject); // Facebook SDK v3
         public abstract Post build();
     }
 
     public static Builder builder() {
-        return new AutoFacebook_Post.Builder();
+        return new AutoJson_Post.Builder();
     }
 }
 ```
@@ -167,48 +162,7 @@ public class AutoFacebook_Post {
     String id;
     @JsonField(name = "is_hidden")
     Boolean isHidden;
-
-    public String id() {
-        return id;
-    }
-
-    @JsonField(name = "is_hidden")
-    public Boolean isHidden() {
-        return isHidden;
-    }
-
-    static final class Builder implements Post.Builder {
-        private JSONObject jsonObject;
-        // ...
-        Builder() {
-        }
-        @Override
-        public Post.Builder jsonObject(JSONObject jsonObject) {
-            this.jsonObject = jsonObject;
-            return this;
-        }
-        @Override
-        public Post build() {
-            if (jsonObject != null) {
-                return LoganSquare.parse(jsonObject.toString(), AutoFacebook_Post.class);
-            } else {
-                // ...
-            }
-        }
-    }
-}
-```
-
-## @AutoJson in the future instead of non-lazy LoganSquare
-
-Inspired by jq. To fork LoganSquare, make it lazy and autovalue.
-
-```java
-@AutoJson
-abstract class JsonPost {
-    abstract String message();
-    @AutoJsonField(name = ".data.picure") // if specific field name.
-    abstract String picture();
+// ...
 }
 ```
 
