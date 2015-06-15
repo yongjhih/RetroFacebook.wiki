@@ -187,6 +187,22 @@ request.setParameters(parameters);
 request.executeAsync();
 ```
 
+PostTypeConverter:
+
+```java
+public static class PostConverter implements TypeConverter<Post> {
+    @Override
+    public Post parse(JsonParser jsonParser) throws IOException {
+        return AutoJson_Post$$JsonObjectMapper._parse(jsonParser);
+    }
+
+    @Override
+    public void serialize(Post object, String fieldName, boolean writeFieldNameForObject, JsonGenerator jsonGenerator) throws IOException {
+        return AutoJson_Person$$JsonObjectMapper._serialize(object, fieldName, writeFieldNameForObject, jsonGenerator);
+    }
+}
+```
+
 ## Test environment
 
 * Robolectric
